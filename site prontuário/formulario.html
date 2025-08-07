@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prontuário Cicatrizar</title>
+    <style>
+        /* Estilos gerais com tom sobre tom de rosa */
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #fffafa; /* Fundo da página com rosa ultra claro (quase branco) */
+            color: #000000; /* Cor da Escrita PRETA */
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Container principal para centralizar o conteúdo */
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        /* Estilo para o título principal */
+        h1 {
+            text-align: center;
+            color: #b4787e; /* Título principal com Rosa Mais Escuro */
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Estilo para os grupos de campos (as sessões) */
+        fieldset {
+            border: 1px solid #000000; /* Borda PRETA */
+            background-color: #fceee9; /* Fundo das seções Rosa Bem Clarinho */
+            border-radius: 8px;
+            margin-bottom: 25px;
+            padding: 20px;
+        }
+
+        /* Estilo para as legendas das sessões */
+        legend {
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #ffffff; /* Letra branca para ler no fundo verde */
+            background-color: #2c6e6a; /* Fundo da legenda Verde Escuro */
+            padding: 3px 15px;
+            border-radius: 5px;
+            border: 1px solid #2c6e6a;
+        }
+
+        /* Estilo para os rótulos (labels) */
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #000000; /* PRETO */
+        }
+        
+        /* Estilo para as descrições abaixo dos campos de texto */
+        .description {
+            font-size: 0.8em;
+            font-style: italic;
+            color: #000000; /* PRETO */
+            opacity: 0.8; 
+            margin-top: -10px;
+            margin-bottom: 10px;
+        }
+
+        /* Estilo para caixas de texto e áreas de texto */
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #000000; /* Borda PRETA */
+            border-radius: 4px;
+            box-sizing: border-box; 
+            font-family: 'Times New Roman', Times, serif; 
+            font-size: 1em;
+            color: #000000; /* Letra PRETA ao digitar */
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #000000; /* Borda PRETA */
+            border-radius: 4px;
+            box-sizing: border-box; 
+            font-family: 'Times New Roman', Times, serif; 
+            font-size: 1em;
+            color: #000000; /* Letra PRETA ao digitar */
+            resize: none; /* Desativa o redimensionamento manual pelo usuário */
+            overflow: hidden; /* Esconde a barra de rolagem */
+            min-height: 50px; /* Altura mínima inicial */
+        }
+        
+        /* NOVO: Estilo para a área de assinatura */
+        .signature-area {
+            border-top: 2px solid #000000;
+            margin-top: 40px;
+            padding-top: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Organização das opções de marcar (checkbox e radio) */
+        .option-group {
+            margin-bottom: 15px;
+        }
+
+        .option-group label {
+            font-weight: normal;
+            display: inline-block;
+            margin-left: 5px;
+            color: #000000; /* PRETO */
+        }
+        
+        .option-item {
+            margin-bottom: 8px;
+        }
+        
+        /* Estilo para o botão de imprimir */
+        .print-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #2c6e6a; /* Verde escuro para combinar com os títulos de seção */
+            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 1.2em;
+            font-weight: bold;
+            text-align: center;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .print-button:hover {
+            background-color: #3a8d87; 
+        }
+
+        /* --- ESTILOS PARA IMPRESSÃO --- */
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .print-button, .container {
+                box-shadow: none;
+            }
+            textarea {
+                height: auto !important;
+                overflow: visible !important;
+                border: none; /* Remove a borda da textarea na impressão para um look mais limpo */
+                background-color: transparent; /* Fundo transparente na impressão */
+            }
+            input[type="text"] {
+                border: none;
+                border-bottom: 1px solid #ccc; /* Linha fina para indicar onde o texto está */
+                border-radius: 0;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>PRONTUÁRIO CICATRIZAR</h1>
+
+        <form>
+            <fieldset>
+                <legend>Sessão 1: Informações Gerais</legend>
+                
+                <label for="nome_paciente">Nome do Paciente:</label>
+                <input type="text" id="nome_paciente" name="nome_paciente">
+
+                <label for="data_nascimento">Data de Nascimento:</label>
+                <input type="text" id="data_nascimento" name="data_nascimento" placeholder="dd/mm/aaaa">
+
+                <label for="nome_mae">Nome da Mãe:</label>
+                <input type="text" id="nome_mae" name="nome_mae">
+
+                <label for="endereco">Endereço:</label>
+                <input type="text" id="endereco" name="endereco">
+            </fieldset>
+
+            <fieldset>
+                <legend>Sessão 2: Informações Específicas</legend>
+
+                <div class="option-group">
+                    <label><strong>Tipo de serviço:</strong> (marcar a opção)</label>
+                    <div class="option-item"><input type="radio" id="serv_simples" name="tipo_servico"><label for="serv_simples">Cicatrizar simples (básico)</label></div>
+                    <div class="option-item"><input type="radio" id="serv_plus" name="tipo_servico"><label for="serv_plus">Cicatrizar plus (intermediário)</label></div>
+                    <div class="option-item"><input type="radio" id="serv_avancado" name="tipo_servico"><label for="serv_avancado">Cicatrizar avançado (complexo)</label></div>
+                    <div class="option-item"><input type="radio" id="serv_presencial" name="tipo_servico"><label for="serv_presencial">Consultoria presencial</label></div>
+                    <div class="option-item"><input type="radio" id="serv_online" name="tipo_servico"><label for="serv_online">Consultoria online</label></div>
+                </div>
+
+                <div class="option-group">
+                    <label><strong>Tipo de ferida:</strong> (marcar a opção)</label>
+                    <div class="option-item"><input type="radio" id="ferida_diabetico" name="tipo_ferida"><label for="ferida_diabetico">Feridas em paciente diabético</label></div>
+                    <div class="option-item"><input type="radio" id="ferida_pressao" name="tipo_ferida"><label for="ferida_pressao">Lesão por Pressão</label></div>
+                    <div class="option-item"><input type="radio" id="ferida_cirurgica" name="tipo_ferida"><label for="ferida_cirurgica">Feridas pós-cirúrgicas</label></div>
+                    <div class="option-item"><input type="radio" id="ferida_infeccao" name="tipo_ferida"><label for="ferida_infeccao">Infecções locais</label></div>
+                    <div class="option-item"><input type="radio" id="ferida_vascular" name="tipo_ferida"><label for="ferida_vascular">Feridas vasculares</label></div>
+                </div>
+
+                <label for="comorbidades">Comorbidades:</label>
+                <textarea id="comorbidades" name="comorbidades" oninput="autoGrow(this)"></textarea>
+            </fieldset>
+            
+            <fieldset>
+                <legend>Sessão 3: Sistematização de Enfermagem</legend>
+                
+                <label for="coleta_dados">Coleta De Dados:</label>
+                <textarea id="coleta_dados" name="coleta_dados" oninput="autoGrow(this)"></textarea>
+                <p class="description">(Reúne informações sobre o paciente, incluindo histórico de saúde, sinais vitais, medicações e outros aspectos relevantes)</p>
+                
+                <label for="diagnostico">Diagnóstico de enfermagem:</label>
+                <textarea id="diagnostico" name="diagnostico" oninput="autoGrow(this)"></textarea>
+                <p class="description">(Identifica as necessidades do paciente, com base nos dados coletados, utilizando classificações e taxonomias específicas)</p>
+
+                <label for="planejamento">Planejamento:</label>
+                <textarea id="planejamento" name="planejamento" oninput="autoGrow(this)"></textarea>
+                <p class="description">(Define as ações de enfermagem a serem realizadas, estabelecendo objetivos claros e metas a serem alcançadas)</p>
+
+                <label for="implementacao">Implementação:</label>
+                <textarea id="implementacao" name="implementacao" oninput="autoGrow(this)"></textarea>
+                <p class="description">(Coloca em prática as ações planejadas, envolvendo a administração de medicamentos, curativos, orientações ao paciente e familiares, entre outras atividades)</p>
+
+                <div class="option-group">
+                    <label><strong>Produtos utilizados:</strong> (marcar a opção)</label>
+                    <div class="option-item"><input type="checkbox" id="prod_alginato_ca" name="produtos"><label for="prod_alginato_ca">Placa de alginato com Ca+</label></div>
+                    <div class="option-item"><input type="checkbox" id="prod_alginato_ag" name="produtos"><label for="prod_alginato_ag">Placa de alginato com Ag+</label></div>
+                    <div class="option-item"><input type="checkbox" id="prod_hidrogel_ca" name="produtos"><label for="prod_hidrogel_ca">Hidrogel com Ca+</label></div>
+                    <div class="option-item"><input type="checkbox" id="prod_colagenase" name="produtos"><label for="prod_colagenase">Colagenase</label></div>
+                    <div class="option-item"><input type="checkbox" id="prod_dermaid" name="produtos"><label for="prod_dermaid">Dermaid Bio</label></div>
+                    <div class="option-item"><input type="checkbox" id="prod_cavilon" name="produtos"><label for="prod_cavilon">Cavilon</label></div>
+                    <div class="option-item"><input type="checkbox" id="prod_dacc" name="produtos"><label for="prod_dacc">Dacc</label></div>
+                    <div class="option-item"><input type="checkbox" id="prod_hidrocoloide" name="produtos"><label for="prod_hidrocoloide">Placa de hidrocoloide</label></div>
+                    <div class="option-item"><input type="checkbox" id="prod_espuma_silicone" name="produtos"><label for="prod_espuma_silicone">Espuma com silicone 10x10cm</label></div>
+                    <div class="option-item"><input type="checkbox" id="prod_sabao_phmb" name="produtos"><label for="prod_sabao_phmb">Sabão PHMB</label></div>
+                    <div class="option-item"><input type="checkbox" id="prod_ataduras" name="produtos"><label for="prod_ataduras">Ataduras de rayon</label></div>
+                    <div class="option-item"><input type="checkbox" id="prod_espuma_biatain" name="produtos"><label for="prod_espuma_biatain">Espuma Biatain</label></div>
+                    <div class="option-item"><input type="checkbox" id="prod_espuma_ag" name="produtos"><label for="prod_espuma_ag">Espuma com Ag+ (prata)</label></div>
+                    <div class="option-item"><input type="checkbox" id="prod_hidrogel" name="produtos"><label for="prod_hidrogel">Hidrogel</label></div>
+                    <div class="option-item"><input type="checkbox" id="prod_carvao" name="produtos"><label for="prod_carvao">Placa de carvão ativado</label></div>
+                    <div class="option-item"><input type="checkbox" id="prod_mesalt" name="produtos"><label for="prod_mesalt">Mesalt</label></div>
+                    <div class="option-item"><input type="checkbox" id="prod_kerlix" name="produtos"><label for="prod_kerlix">Kerlix</label></div>
+                    <div class="option-item"><input type="checkbox" id="prod_gaze" name="produtos"><label for="prod_gaze">Gaze estéril (pacote com 10)</label></div>
+                    <div class="option-item"><input type="checkbox" id="prod_luvas" name="produtos"><label for="prod_luvas">Luvas de procedimento (par)</label></div>
+                    <div class="option-item"><input type="checkbox" id="prod_soro" name="produtos"><label for="prod_soro">Soro fisiológico 100ml</label></div>
+                    <div class="option-item"><input type="checkbox" id="prod_alcool" name="produtos"><label for="prod_alcool">Álcool 70% (frasco 100ml)</label></div>
+                    <div class="option-item"><input type="checkbox" id="prod_esparadrapo" name="produtos"><label for="prod_esparadrapo">Esparadrapo microporoso</label></div>
+                </div>
+
+                <label for="avaliacao">Avaliação:</label>
+                <textarea id="avaliacao" name="avaliacao" oninput="autoGrow(this)"></textarea>
+                <p class="description">(Verifica a eficácia das ações realizadas, analisando os resultados obtidos e ajustando o plano de cuidados, se necessário)</p>
+
+            </fieldset>
+
+            <fieldset>
+                <legend>Sessão 4: Desfecho</legend>
+                <label for="desfecho">Desfecho:</label>
+                <textarea id="desfecho" name="desfecho" oninput="autoGrow(this)"></textarea>
+            </fieldset>
+
+            <fieldset>
+                <legend>Sessão 5: Responsável Técnico</legend>
+                
+                <div class="signature-area">
+                    <p>Assinatura</p>
+                </div>
+                
+                <label for="nome_enfermeira">Nome Completo:</label>
+                <input type="text" id="nome_enfermeira" name="nome_enfermeira">
+                
+                <label for="coren">COREN:</label>
+                <input type="text" id="coren" name="coren">
+
+            </fieldset>
+
+        </form>
+        
+        <button type="button" class="print-button" onclick="window.print()">
+            Imprimir / Salvar como PDF
+        </button>
+
+    </div>
+
+    <script>
+        function autoGrow(element) {
+            element.style.height = 'auto';
+            element.style.height = (element.scrollHeight) + 'px';
+        }
+
+        document.querySelectorAll('textarea').forEach(textarea => {
+            autoGrow(textarea);
+        });
+    </script>
+
+</body>
+</html>
